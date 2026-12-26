@@ -24,10 +24,10 @@ DSH 若没有提供 `systemPrompt` 服务，插件保持未激活并记录一条
 dsh plugin --profile desktop add link:D:\DeepSeek\dsh-plan-first
 ```
 
-从 npm 安装（发布后）：
+从 npm 安装（`dsh-plan-first@0.1.0` 已发布）：
 
 ```powershell
-dsh plugin add dsh-plan-first
+dsh plugin --profile desktop add dsh-plan-first
 ```
 
 或在 DSH 的插件页里安装本目录（bundle 的 `dsh.bundle.patch` 会自动插入插件行）。安装后重启 DSH / 新建会话即可生效——系统提示词在每次请求时组装，已有会话也会在下一轮带上这段内容。
@@ -80,6 +80,17 @@ node --test "test/*.test.mjs"
 ```
 
 测试用假的 `ctx.systemPrompt` 记录注册内容，覆盖默认文本、配置覆盖、非法配置回退、缺失服务与注册失败五种情况。
+
+## 发布
+
+```powershell
+npm version patch
+git push --follow-tags
+```
+
+推送 `v*` 标签后 `.github/workflows/publish.yml` 会用 **npm Trusted Publishing（OIDC）** 发布，不需要长期 token。首次使用前需要在 npm 该包的 Settings → Trusted Publisher 里登记：owner `90dzdbm`、repository `dsh-plan-first`、workflow `publish.yml`。
+
+0.1.0 的首发用的是带 *Bypass 2FA* 的 granular token（npm 会从 2027-02-28 起停止用这类 token 直接发布，所以后续版本走 OIDC 更稳）。
 
 ## License
 

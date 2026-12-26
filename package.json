@@ -1,11 +1,20 @@
 {
-  "name": "dsh-think-twice",
+  "name": "dsh-plan-first",
   "version": "0.1.0",
   "description": "先问清、再出方案、得到许可再动手：让 agent 在复杂任务上先用提问卡片澄清需求、提交实现方案，等用户发出开工指令后才开始工作，并全程使用中文思考。",
   "type": "module",
   "main": "index.js",
   "icon": "./icon.svg",
   "license": "MIT",
+  "author": "90dzdbm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/90dzdbm/dsh-plan-first.git"
+  },
+  "homepage": "https://github.com/90dzdbm/dsh-plan-first#readme",
+  "bugs": {
+    "url": "https://github.com/90dzdbm/dsh-plan-first/issues"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",

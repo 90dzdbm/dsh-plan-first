@@ -1,4 +1,6 @@
-# Think twice (dsh-think-twice)
+# Think twice (dsh-plan-first)
+
+The package is published as `dsh-plan-first` because the original name `dsh-think-twice` is already taken on npm by an unrelated plugin; the in-app title stays "Think twice".
 
 ## What it is for
 
@@ -23,7 +25,7 @@ By default an agent starts building from a single sentence: it guesses the requi
 
 `index.js` injects `systemPrompt`, registers exactly one section, and reads the optional `enabled / order / text` config.
 
-- Section name `dsh-think-twice:workflow`, default `order: 700` — after `PLAN_POLICY(500)` and `TEAM_POLICY(600)`, before the tool docs starting at `PTC_ONLY(800)`, so behaviour guidance precedes tool manuals.
+- Section name `dsh-plan-first:workflow`, default `order: 700` — after `PLAN_POLICY(500)` and `TEAM_POLICY(600)`, before the tool docs starting at `PTC_ONLY(800)`, so behaviour guidance precedes tool manuals.
 - `interpolate: false`, so a `{{...}}` sequence in an overridden `text` is inserted literally instead of failing variable resolution.
 - No exported `Config` schema (the host validates exported schemas through the Standard Schema protocol, which rejects a plain JSON Schema); `resolveOptions()` validates and falls back instead.
 - A failed registration only logs a warning, so it cannot break profile startup.

@@ -25,7 +25,7 @@ function fakeHost({ section = true } = {}) {
 }
 
 test('exports a mountable plugin', () => {
-  assert.equal(name, 'dsh-think-twice')
+  assert.equal(name, 'dsh-plan-first')
   assert.deepEqual(inject, ['systemPrompt'])
   assert.equal(plugin.apply, apply)
   assert.equal(typeof apply, 'function')
@@ -39,7 +39,7 @@ test('installs one workflow section with the built-in Chinese prompt', () => {
   assert.equal(sections.length, 1)
 
   const [section] = sections
-  assert.equal(section.name, 'dsh-think-twice:workflow')
+  assert.equal(section.name, 'dsh-plan-first:workflow')
   assert.equal(section.order, 700)
   assert.equal(section.interpolate, false)
   assert.ok(section.text.includes('ask_user_question'), 'prompt points at the question card tool')

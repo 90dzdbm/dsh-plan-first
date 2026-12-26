@@ -1,4 +1,6 @@
-# dsh-think-twice · 三思而后行
+# dsh-plan-first · 三思而后行
+
+> 包名是 `dsh-plan-first`。最初的名字 `dsh-think-twice` 在 npm 上已被他人占用（另一个同名插件，作者 ssohooting），因此改名；插件在 DSH 插件页里显示的中文标题仍是「三思而后行」。
 
 给 DSH 装上一套「先问、再规划、得到许可再动手」的工作流：复杂任务先用 DSH 自带的提问卡片澄清需求，再提交实现方案，等用户明确说「开工」之后才开始改文件，并全程用中文思考。
 
@@ -19,12 +21,18 @@ DSH 若没有提供 `systemPrompt` 服务，插件保持未激活并记录一条
 本地包目录安装：
 
 ```powershell
-dsh plugin --profile desktop add link:D:\DeepSeek\dsh-think-twice
+dsh plugin --profile desktop add link:D:\DeepSeek\dsh-plan-first
+```
+
+从 npm 安装（发布后）：
+
+```powershell
+dsh plugin add dsh-plan-first
 ```
 
 或在 DSH 的插件页里安装本目录（bundle 的 `dsh.bundle.patch` 会自动插入插件行）。安装后重启 DSH / 新建会话即可生效——系统提示词在每次请求时组装，已有会话也会在下一轮带上这段内容。
 
-卸载：在插件页禁用或移除 `三思而后行`（`dsh-think-twice`）。
+卸载：在插件页禁用或移除 `三思而后行`（`dsh-plan-first`）。
 
 ## 它会做什么
 
@@ -42,8 +50,8 @@ dsh plugin --profile desktop add link:D:\DeepSeek\dsh-think-twice
 
 ```yaml
 - insert:
-    - id: dsh-think-twice
-      name: dsh-think-twice
+    - id: dsh-plan-first
+      name: dsh-plan-first
       config:
         enabled: true        # false 临时关掉工作流，不必卸载
         order: 700           # 提示词段落排序；默认在 PLAN_POLICY(500)/TEAM_POLICY(600) 之后
@@ -55,7 +63,7 @@ dsh plugin --profile desktop add link:D:\DeepSeek\dsh-think-twice
 ## 目录
 
 ```
-dsh-think-twice/
+dsh-plan-first/
   index.js            # apply()：注册一段系统提示词 section
   cordis.patch.yml    # bundle patch：插入插件行
   locale/{zh,en}.json # 插件页标题、简介与详情页路径

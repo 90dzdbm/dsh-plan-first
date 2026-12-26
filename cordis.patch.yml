@@ -1,9 +1,9 @@
-# dsh-think-twice — DSH bundle patch
+# dsh-plan-first — DSH bundle patch
 #
 # Inserts the plugin row into the profile's cordis tree. Installed with:
 #   dsh plugin --profile <name> add <spec>
 # or, for local development:
-#   dsh plugin --profile <name> add link:D:\DeepSeek\dsh-think-twice
+#   dsh plugin --profile <name> add link:D:\DeepSeek\dsh-plan-first
 #
 # Optional knobs (all defaulted, an empty config is fine):
 #   enabled: false        # turn the workflow off without uninstalling
@@ -11,6 +11,6 @@
 #   text: "..."           # replace the built-in Chinese prompt
 
 - insert:
-    - id: dsh-think-twice
-      name: dsh-think-twice
+    - id: dsh-plan-first
+      name: dsh-plan-first
       config: {}

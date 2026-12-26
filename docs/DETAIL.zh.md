@@ -1,4 +1,6 @@
-# 三思而后行（dsh-think-twice）
+# 三思而后行（dsh-plan-first）
+
+包名为 `dsh-plan-first`；原名 `dsh-think-twice` 在 npm 上已被他人占用，故改名，插件显示标题不变。
 
 ## 它解决什么问题
 
@@ -23,7 +25,7 @@
 
 `index.js` 只做三件事：`inject: ['systemPrompt']`、调用一次 `ctx.systemPrompt.section({ name, order, text, interpolate: false })`、以及读取可选的 `enabled / order / text` 配置。
 
-- 段落名固定为 `dsh-think-twice:workflow`，默认 `order: 700`——排在 `PLAN_POLICY(500)`、`TEAM_POLICY(600)` 之后，工具说明（`PTC_ONLY(800)` 起）之前，行为规则先于工具手册进入模型视野。
+- 段落名固定为 `dsh-plan-first:workflow`，默认 `order: 700`——排在 `PLAN_POLICY(500)`、`TEAM_POLICY(600)` 之后，工具说明（`PTC_ONLY(800)` 起）之前，行为规则先于工具手册进入模型视野。
 - `interpolate: false`：即使用户在 `text` 里写了 `{{...}}`，也按字面插入，不会被提示词变量引擎当成引用而报错。
 - 配置不导出 `Config` schema（宿主会用 Standard Schema 校验导出的 schema，纯 JSON Schema 会让加载抛错），改为在 `resolveOptions()` 里自校验并回退。
 - 注册失败（例如同名 section 已存在）只记录警告，不抛出，避免拖垮 profile。

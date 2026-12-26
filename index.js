@@ -1,5 +1,5 @@
 /**
- * dsh-think-twice — entry point.
+ * dsh-plan-first — entry point.
  *
  * A host-only DSH bundle that changes how the agent meets a new task: it asks
  * first (through DSH's own question card), then presents a plan, and only
@@ -11,13 +11,13 @@
  * plugin inactive instead of failing the profile.
  */
 
-export const name = 'dsh-think-twice'
+export const name = 'dsh-plan-first'
 
 /** The prompt registry is the only required service. */
 export const inject = ['systemPrompt']
 
 /** Section id; duplicate registrations throw, so the name is namespaced. */
-const SECTION_NAME = 'dsh-think-twice:workflow'
+const SECTION_NAME = 'dsh-plan-first:workflow'
 
 /** Placed after the plan/team policies and before the tool docs. */
 const DEFAULT_ORDER = 700
@@ -48,14 +48,14 @@ const DEFAULT_TEXT = `## 先问清、再出方案、得到许可再动手（thin
 export function apply(ctx, config) {
   const options = resolveOptions(config, ctx)
   if (!options.enabled) {
-    ctx.logger?.debug?.('[dsh-think-twice] disabled by config')
+    ctx.logger?.debug?.('[dsh-plan-first] disabled by config')
     return
   }
 
   const systemPrompt = ctx.systemPrompt
   if (!systemPrompt || typeof systemPrompt.section !== 'function') {
     ctx.logger?.warn?.(
-      '[dsh-think-twice] this host does not provide systemPrompt.section(); the think-twice workflow was not added',
+      '[dsh-plan-first] this host does not provide systemPrompt.section(); the think-twice workflow was not added',
     )
     return
   }
@@ -69,11 +69,11 @@ export function apply(ctx, config) {
       interpolate: false,
     })
   } catch (error) {
-    ctx.logger?.warn?.(`[dsh-think-twice] could not register its prompt section: ${message(error)}`)
+    ctx.logger?.warn?.(`[dsh-plan-first] could not register its prompt section: ${message(error)}`)
     return
   }
 
-  ctx.logger?.debug?.(`[dsh-think-twice] workflow section installed at order ${options.order}`)
+  ctx.logger?.debug?.(`[dsh-plan-first] workflow section installed at order ${options.order}`)
 }
 
 /**
@@ -88,33 +88,33 @@ function resolveOptions(config, ctx) {
   if (config === undefined || config === null) return options
 
   if (typeof config !== 'object' || Array.isArray(config)) {
-    ctx.logger?.warn?.('[dsh-think-twice] config must be an object; using defaults')
+    ctx.logger?.warn?.('[dsh-plan-first] config must be an object; using defaults')
     return options
   }
 
   const raw = /** @type {Record<string, unknown>} */ (config)
   for (const key of Object.keys(raw)) {
     if (key !== 'enabled' && key !== 'order' && key !== 'text') {
-      ctx.logger?.warn?.(`[dsh-think-twice] unknown config key "${key}" ignored`)
+      ctx.logger?.warn?.(`[dsh-plan-first] unknown config key "${key}" ignored`)
     }
   }
 
   if (typeof raw.enabled === 'boolean') {
     options.enabled = raw.enabled
   } else if (raw.enabled !== undefined) {
-    ctx.logger?.warn?.('[dsh-think-twice] config.enabled must be a boolean; using true')
+    ctx.logger?.warn?.('[dsh-plan-first] config.enabled must be a boolean; using true')
   }
 
   if (typeof raw.order === 'number' && Number.isFinite(raw.order)) {
     options.order = raw.order
   } else if (raw.order !== undefined) {
-    ctx.logger?.warn?.(`[dsh-think-twice] config.order must be a finite number; using ${DEFAULT_ORDER}`)
+    ctx.logger?.warn?.(`[dsh-plan-first] config.order must be a finite number; using ${DEFAULT_ORDER}`)
   }
 
   if (typeof raw.text === 'string' && raw.text.trim() !== '') {
     options.text = raw.text
   } else if (raw.text !== undefined) {
-    ctx.logger?.warn?.('[dsh-think-twice] config.text must be a non-empty string; using the built-in text')
+    ctx.logger?.warn?.('[dsh-plan-first] config.text must be a non-empty string; using the built-in text')
   }
 
   return options

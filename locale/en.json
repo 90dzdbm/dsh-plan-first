@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Think twice",
+    "description": "Adds one system-prompt workflow: for anything but trivial tasks the agent first clarifies requirements with DSH's own question card, then presents an implementation plan, and starts working only after the user gives the go-ahead — thinking in Chinese throughout.",
+    "detail": "docs/DETAIL.md"
+  }
+}
